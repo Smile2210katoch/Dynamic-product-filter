@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Product Filter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Product List</h2>
+  <label for="category">Filter by Category:</label>
+  <select id="category">
+    <option value="All">All</option>
+    <option value="Clothing">Clothing</option>
+    <option value="Books">Books</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Groceries">Groceries</option>
+    <option value="Sports">Sports</option>
+  </select>
+
+  <div id="product-list"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  border: 1px solid #000;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.product {
+  padding: 10px;
+  border: 1px solid #ddd;
+  margin-top: 5px;
+  border-radius: 5px;
+  background: #f9f9f9;
+}
+
+
+const products = [
+  { name: "T-Shirt", category: "Clothing" },
+  { name: "Jeans", category: "Clothing" },
+  { name: "Jacket", category: "Clothing" },
+  { name: "Novel", category: "Books" },
+  { name: "Cookbook", category: "Books" },
+  { name: "Laptop", category: "Electronics" },
+  { name: "Headphones", category: "Electronics" },
+  { name: "Smartphone", category: "Electronics" },
+  { name: "Rice", category: "Groceries" },
+  { name: "Milk", category: "Groceries" },
+  { name: "Bread", category: "Groceries" },
+  { name: "Football", category: "Sports" },
+  { name: "Tennis Racket", category: "Sports" },
+  { name: "Cricket Bat", category: "Sports" }
+];
+
+const categorySelect = document.getElementById("category");
+const productList = document.getElementById("product-list");
+
+function displayProducts(filter) {
+  productList.innerHTML = ""; // Clear current list
+  const filteredProducts = filter === "All" ? products : products.filter(p => p.category === filter);
+
+  if (filteredProducts.length === 0) {
+    productList.innerHTML = "<p>No products found.</p>";
+    return;
+  }
+
+  filteredProducts.forEach(product => {
+    const div = document.createElement("div");
+    div.className = "product";
+    div.textContent = product.name;
+    productList.appendChild(div);
+  });
+}
+
+// Initial load
+displayProducts("All");
+
+// Event listener for dropdown change
+categorySelect.addEventListener("change", (e) => {
+  displayProducts(e.target.value);
+});
